@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Final ❤️</title>
+
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  padding:60px 20px;
+  font-family:sans-serif;
+}
+
+h1{
+  color:#ff4d6d;
+}
+
+#text{
+  line-height:1.8;
+  font-size:18px;
+  white-space:pre-line;
+  border-right:2px solid white;
+  display:inline-block;
+  padding-right:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+button{
+  margin-top:30px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Once Again ❤️</h1>
+
+<p id="text"></p>
+
+<button onclick="alert('I Love You ❤️')">Click One Last Time 💌</button>
+
+<script>
+let message = `May your life be filled with endless happiness 💕
+May every dream you see turn into reality ✨
+May you always stay strong, confident and smiling 💖
+May God protect you from every problem 🧿
+May you achieve everything you truly deserve 🌍
+And may your heart always stay as pure and beautiful as it is 💫
+
+Forever Yours 💕🧿`;
+
+let i = 0;
+function type(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(type, 40);
+  }
+}
+
+type();
+</script>
+
+</body>
+</html>

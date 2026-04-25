@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💌</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ffb6c1,#ff8fa3);
+  text-align:center;
+  padding:40px 20px;
+  font-family:sans-serif;
+  color:white;
+}
+
+/* container */
+.box{
+  background:rgba(255,255,255,0.1);
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+}
+
+/* typing */
+.typing{
+  white-space:pre-line;
+  border-right:2px solid white;
+  display:inline-block;
+  padding-right:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+/* button */
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:white;
+  color:#ff4d6d;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>For You 💌</h2>
+
+  <p id="text" class="typing"></p>
+
+  <a href="love.html"><button>Next ➡️</button></a>
+</div>
+
+<script>
+// typing message
+let message = `You are not just special, you are everything to me ❤️
+
+Every moment with you feels like a dream ✨
+
+I promise to always stand with you 🤝
+
+No matter what happens, I’ll always choose you 💖
+
+You are my happiness, my peace, my everything 💕`;
+
+let i = 0;
+
+function type(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(type, 35);
+  }
+}
+type();
+</script>
+
+</body>
+</html>

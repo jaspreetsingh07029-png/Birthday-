@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Do You Love Me? 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff69b4,#ff85a2);
+  font-family:sans-serif;
+  color:white;
+  text-align:center;
+}
+
+/* typing */
+.typing{
+  border-right:2px solid white;
+  padding-right:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+/* buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  margin:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yesBtn{
+  background:white;
+  color:#ff4d6d;
+}
+
+#noBtn{
+  background:#333;
+  color:white;
+  position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="text" class="typing"></h2>
+
+<div>
+  <button id="yesBtn" onclick="yes()">YES ❤️</button>
+  <button id="noBtn" onclick="no()">NO 😢</button>
+</div>
+
+<script>
+// typing title
+let msg = "Do You Love Me? 🧸💖";
+let i = 0;
+
+function type(){
+  if(i < msg.length){
+    document.getElementById("text").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(type, 50);
+  }
+}
+type();
+
+// yes click
+function yes(){
+  alert("I LOVE YOU TOO ❤️🥹");
+  window.location="final.html";
+}
+
+// no button escape 😏
+function no(){
+  let btn = document.getElementById("noBtn");
+
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 50);
+
+  btn.style.position = "absolute";
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>

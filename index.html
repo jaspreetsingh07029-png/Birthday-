@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Unlock ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#000000,#1a1a1a);
+  font-family:sans-serif;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  background:rgba(255,255,255,0.05);
+  padding:30px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(255,255,255,0.1);
+}
+
+.typing{
+  border-right:2px solid white;
+  display:inline-block;
+  padding-right:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+input{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  margin-top:15px;
+  font-size:16px;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2 id="text" class="typing"></h2>
+
+  <input type="password" id="pass" placeholder="Enter Password">
+  <br>
+  <button onclick="check()">Unlock 💕</button>
+</div>
+
+<script>
+// typing animation
+let msg = "Enter Password 💕";
+let i = 0;
+
+function type(){
+  if(i < msg.length){
+    document.getElementById("text").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(type, 50);
+  }
+}
+type();
+
+// password check
+function check(){
+  let p = document.getElementById("pass").value;
+  if(p === "13012025"){
+    window.location.href="home.html";
+  } else {
+    alert("Wrong Password 😅");
+  }
+}
+</script>
+
+</body>
+</html>

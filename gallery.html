@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Memories 💖</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffc0cb;
+  font-family:sans-serif;
+  text-align:center;
+  color:#fff;
+}
+
+/* heading */
+.typing{
+  border-right:2px solid white;
+  display:inline-block;
+  padding-right:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+/* gallery grid */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:20px;
+}
+
+/* images */
+.gallery img{
+  width:100%;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+/* hover effect */
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* button */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="title" class="typing"></h2>
+
+<div class="gallery">
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+  <img src="photo3.jpg">
+  <img src="photo4.jpg">
+  <img src="photo5.jpg">
+</div>
+
+<a href="message.html"><button>Next ➡️</button></a>
+
+<script>
+// typing animation
+let text = "Your Beautiful Moments 💖";
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("title").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  color:white;
+  font-family:sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  padding:30px;
+}
+
+h1{
+  font-size:28px;
+}
+
+.typing{
+  white-space:pre-line;
+  border-right:2px solid white;
+  display:inline-block;
+  padding-right:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  margin:10px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Birthday My Pasandida Aurat 💕🙌🏻🧿</h1>
+
+  <p id="text" class="typing"></p>
+
+  <button onclick="startMusic()">🎵 Start Music</button>
+  <br>
+  <a href="gallery.html"><button>Next ➡️</button></a>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="c"></canvas>
+
+<script>
+// 🎵 MUSIC
+function startMusic(){
+  let m=document.getElementById("music");
+  m.play().catch(()=>alert("Tap again 🎵"));
+}
+
+// ✨ TYPING TEXT
+let message = `I love you so much 💕💌
+
+You are the most special person in my life ❤️
+May God fulfill all your dreams ✨
+May your smile always stay forever 💖
+You deserve all happiness in this world 🌍`;
+
+let i = 0;
+function type(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(type, 35);
+  }
+}
+type();
+
+// 🎆 BETTER FIREWORKS
+let c=document.getElementById("c");
+let ctx=c.getContext("2d");
+
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+
+let particles=[];
+
+function createFirework(){
+  let x=Math.random()*c.width;
+  let y=Math.random()*c.height/2;
+
+  for(let i=0;i<40;i++){
+    particles.push({
+      x:x,
+      y:y,
+      dx:(Math.random()-0.5)*5,
+      dy:(Math.random()-0.5)*5,
+      life:100
+    });
+  }
+}
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,c.width,c.height);
+
+  particles.forEach((p,i)=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+    p.life--;
+
+    ctx.fillStyle="white";
+    ctx.fillRect(p.x,p.y,2,2);
+
+    if(p.life<=0){
+      particles.splice(i,1);
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+setInterval(createFirework,700);
+animate();
+</script>
+
+</body>
+</html>
